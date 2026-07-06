@@ -11,15 +11,21 @@
         width: 100%;
 
         .article {
-            display: flex;
             text-align: left;
             gap: 2rem;
+            margin: 0 2rem;
+            text-align: center;
 
             .full-image {
-                width: 35%;
+                width: 100%;
+                margin: 0 auto;
+                max-width: 300px;
+                min-width: 200px;
                 height: 175px;
                 overflow: hidden;
                 position: relative;
+                display: flex;
+                justify-content: center;
 
                 img {
                     position: absolute;
@@ -28,18 +34,36 @@
                 }
             }
 
-            h3 {
-                margin-top: 0;
+            @media (min-width: 500px) {
+                display: flex;
+                text-align: left;
+
+                h3 {
+                    margin-top: 0;
+                }
+
+                .full-image {
+                    width: 260px;
+                }
             }
 
-            @media (min-width: 960px) {
+            @media (min-width: 1180px) {
                 flex-direction: column;
                 width: 30%;
+                margin: 0;
 
                 .full-image {
                     width: 100%;
+                    max-width: none;
                 }
             }
         }
+    }
+
+    .read-more {
+        font-weight: bold;
+        margin-top: 0.5rem;
+        display: block;
+        color: teal;
     }
 }

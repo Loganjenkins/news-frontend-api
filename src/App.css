@@ -1,0 +1,45 @@
+.results-wrap {
+    margin-top: 3rem;
+    width: 100%;
+    max-width: 1126px;;
+    overflow: hidden;
+    .results {
+        display: flex;
+        gap: 3rem;
+        flex-wrap: wrap;
+        overflow: hidden;
+        width: 100%;
+
+        .article {
+            display: flex;
+            text-align: left;
+            gap: 2rem;
+
+            .full-image {
+                width: 35%;
+                height: 175px;
+                overflow: hidden;
+                position: relative;
+
+                img {
+                    position: absolute;
+                    object-fit: cover;
+                    width: 350px;
+                }
+            }
+
+            h3 {
+                margin-top: 0;
+            }
+
+            @media (min-width: 960px) {
+                flex-direction: column;
+                width: 30%;
+
+                .full-image {
+                    width: 100%;
+                }
+            }
+        }
+    }
+}

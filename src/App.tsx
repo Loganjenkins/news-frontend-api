@@ -17,8 +17,8 @@ function App() {
   const [error, setError] = useState('');
   const [sortBy, setSortBy] = useState('none');
 
-  function userSearched(query:string) {
-    setSearchQuery(`https://newsapi.org/v2/everything?q=${query}&sortBy=${sortBy}&apiKey=90a538fcf71f49d9bebe47cc8aebaf0c`)
+  function userSearched() {
+    setSearchQuery(`https://newsapi.org/v2/everything?q=${searchText}&sortBy=${sortBy}&apiKey=90a538fcf71f49d9bebe47cc8aebaf0c`)
   }
 
   useEffect(() => {
@@ -27,7 +27,6 @@ function App() {
 
     async function startFetch() {
       try {
-        console.log('searchQuery: ', searchQuery);
         const response = await fetch(searchQuery);
         
         if (!response.ok) {
@@ -38,7 +37,6 @@ function App() {
         
         if (isMounted) {
           setData(result.articles);
-          console.log(result.articles);
           setLoading(false);
         }
       } catch (err:any) {
@@ -65,22 +63,33 @@ function App() {
             A simple app to search news items.
           </p>
         </div>
-        <form action={() => userSearched(searchText)}>
-          <input onChange={e => setSearchText(e.target.value)}></input>
-          <button
-            type="button"
-            className="counter"
-            onClick={() => userSearched(searchText)}
-          >
-            Search
-          </button>
-        </form>
+        <div className='search-params'>
+          <div className='sort-select'>
+            <p>Sort by:</p>
+            <select name="pets" id="pet-select" onChange={e => setSortBy(e.target.value)}>
+              <option value="publishedAt">publish date</option>
+              <option value="popularity">popularity</option>
+              <option value="relevancy">relevancy</option>
+              <option value="none">none</option>
+            </select>
+          </div>
+          <div>
+            <input onChange={e => (e.target.value.length && setSearchText(e.target.value))} className='search-input'></input>
+            <button
+              type="button"
+              className="search-button"
+              onClick={() => userSearched()}
+            >
+              Search
+            </button>
+          </div>
+        </div>
       </section>
       <section id="results" className='results-wrap'>
         <div className='results'>
           { loading && <p>Loading...</p>}
           { error && <p>Error: {error}</p>}
-          {
+          { data.length ?
             data.map((article:NewsArticle, i:number) =>
             <div key={`result-article-${i}-${article.title}`} className='article'>
               { article.urlToImage &&
@@ -94,7 +103,8 @@ function App() {
                 <a href={article.url} target='_blank' className='read-more'>Read More</a>
               </div>
             </div>
-            )
+            ) :
+            <p>No results. Please try a different search.</p>
           }
         </div>
       </section>
